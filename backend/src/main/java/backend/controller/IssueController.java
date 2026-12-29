@@ -8,10 +8,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/issues")
-@CrossOrigin(origins = {
-    "http://localhost:5173",
-    "http://localhost:4173"
-})
+@CrossOrigin(origins = "*")
+
 public class IssueController {
 
     private final IssueService issueService;

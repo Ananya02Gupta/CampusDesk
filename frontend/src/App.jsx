@@ -13,6 +13,12 @@ function App() {
   const [priorityFilter, setPriorityFilter] = useState("ALL");
   const [activePage, setActivePage] = useState("Dashboard");
 
+  const [notification, setNotification] = useState("");
+
+const showNotification = (message) => {
+  setNotification(message);
+};
+
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -41,6 +47,15 @@ function App() {
   useEffect(() => {
     fetchIssues();
   }, [fetchIssues]);
+  useEffect(() => {
+  if (!notification) return;
+
+  const timer = setTimeout(() => {
+    setNotification("");
+  }, 3000);
+
+  return () => clearTimeout(timer);
+}, [notification]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -69,6 +84,7 @@ function App() {
     } catch {
       setError("Could not create issue.");
     }
+    showNotification("Issue created successfully!");
   };
 
   const updateStatus = async (issue) => {
@@ -102,6 +118,9 @@ function App() {
     } catch {
       setError("Could not update issue.");
     }
+
+    showNotification("Issue status updated successfully!");
+
   };
 
   const deleteIssue = async (id) => {
@@ -123,6 +142,9 @@ function App() {
     } catch {
       setError("Could not delete issue.");
     }
+
+    showNotification("Issue deleted successfully!");
+
   };
 
   // Dashboard Statistics
@@ -244,6 +266,13 @@ const resolvedPercent = percentage(resolvedCount);
 
       <main className="main">
 
+      {notification && (
+  <div className="toast-notification" role="status">
+    <span>✓</span>
+    {notification}
+  </div>
+)}
+
         <header className="topbar">
 
           <div>
@@ -305,6 +334,12 @@ const resolvedPercent = percentage(resolvedCount);
                 <div className="stat-icon">⏳</div>
                 <p>In Progress</p>
                 <h2>{progressCount}</h2>
+              </div>
+
+              <div className="stat-card resolved-card">
+                <div className="stat-icon">✓</div>
+                <p>Resolved</p>
+                <h2>{resolvedCount}</h2>
               </div>
 
               <div className="stat-card high-card">
@@ -601,7 +636,17 @@ const resolvedPercent = percentage(resolvedCount);
 
                     </div>
 
-                    <p>{issue.description}</p>
+                    <details className="issue-details">
+  <summary>View Issue Details</summary>
+
+  <div className="details-content">
+    <p><strong>Issue ID:</strong> #{issue.id}</p>
+    <p><strong>Title:</strong> {issue.title}</p>
+    <p><strong>Description:</strong> {issue.description}</p>
+    <p><strong>Status:</strong> {issue.status.replace("_", " ")}</p>
+    <p><strong>Priority:</strong> {issue.priority}</p>
+  </div>
+</details>
 
                     <div className="issue-bottom">
 

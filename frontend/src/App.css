@@ -610,3 +610,233 @@ textarea {
   background-color: #dcfce7;
   color: #15803d;
 }
+/* PREMIUM DASHBOARD UPGRADE */
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1e293b;
+  background: #f3f6fc;
+}
+
+.app {
+  background: linear-gradient(
+    135deg,
+    #f1f5ff,
+    #f8fafc,
+    #eef2ff
+  );
+}
+
+.sidebar {
+  background: linear-gradient(
+    180deg,
+    #0f172a,
+    #172554,
+    #312e81
+  );
+  box-shadow: 5px 0 25px rgba(15, 23, 42, 0.12);
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.nav-item {
+  transition: all 0.25s ease;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    115deg,
+    #1d4ed8,
+    #4f46e5,
+    #9333ea
+  );
+  padding: 35px;
+  border-radius: 24px;
+}
+
+.welcome h2 {
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.welcome-icon {
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15));
+}
+
+.stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  border-radius: 20px;
+  padding: 20px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(30,41,59,0.18);
+}
+
+.resolved-card {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.stat-card h2 {
+  font-size: 36px;
+  font-weight: 750;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  box-shadow: 0 6px 24px rgba(30,41,59,0.06);
+}
+
+.panel h2 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.donut-chart {
+  width: 200px;
+  height: 200px;
+  box-shadow: 0 8px 22px rgba(30,41,59,0.12);
+}
+
+.donut-center {
+  width: 142px;
+  height: 142px;
+}
+
+.issue-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #6366f1;
+  box-shadow: 0 3px 12px rgba(30,41,59,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.issue-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(30,41,59,0.1);
+}
+
+.priority, .status {
+  letter-spacing: 0.4px;
+}
+
+.bar-track {
+  height: 10px;
+}
+
+.submit-btn, .actions button, .refresh {
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.submit-btn:hover,
+.actions button:hover,
+.refresh:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+@media (max-width: 1250px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome {
+    padding: 22px;
+  }
+
+  .donut-chart {
+    width: 170px;
+    height: 170px;
+  }
+
+  .donut-center {
+    width: 120px;
+    height: 120px;
+  }
+}
+.issue-details {
+  margin: 14px 0;
+  border: 1px solid #e0e7ff;
+  border-radius: 12px;
+  background: #f8faff;
+  overflow: hidden;
+}
+
+.issue-details summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  color: #4338ca;
+  font-weight: 600;
+}
+
+.issue-details summary:hover {
+  background: #eef2ff;
+}
+
+.details-content {
+  padding: 4px 16px 12px;
+  border-top: 1px solid #e0e7ff;
+}
+
+.details-content p {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.toast-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #065f46;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+  font-weight: 600;
+  max-width: calc(100vw - 48px);
+  animation: toastIn 0.3s ease;
+}
+
+.toast-notification span {
+  font-size: 22px;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

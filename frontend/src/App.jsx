@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:8080/api/issues";
+const API_URL = "https://campusdesk-1-34ep.onrender.com/api/issues";
 
 function App() {
   const [issues, setIssues] = useState([]);
